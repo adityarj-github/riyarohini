@@ -24,7 +24,7 @@ export const profile = {
   city: "Bodhgaya, India",
   email: "riya.rohini.2003@gmail.com",
   phone: "+91 62042 69516",
-  resumeHref: "/Riya-Rohini-CV.pdf",
+  resumeHref: "/Riya_Rohini_CV.pdf",
   available: true,
   pitch:
     "I'm a Mass Communication graduate and the in-house Social Media Manager at Vastu Vihar, where I built the brand's entire digital marketing function from scratch. I obsess over the gap between scroll-stop content and pipeline — and I close it with strategy, paid Meta funnels, and creator collaborations.",
