@@ -20,7 +20,8 @@
       "Bash(npx --no-install tsc --noEmit)",
       "Bash(npx tsc *)",
       "Bash(npx next *)",
-      "Bash(git check-ignore *)"
+      "Bash(git check-ignore *)",
+      "Bash(gh pr *)"
     ]
   }
 }
