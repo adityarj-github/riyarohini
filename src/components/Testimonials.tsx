@@ -77,7 +77,7 @@ export function Testimonials() {
             {/* Giant deco quote mark */}
             <div
               aria-hidden
-              className="pointer-events-none absolute -left-1 -top-4 select-none font-display text-[140px] leading-none text-transparent sm:-left-2 sm:-top-8 sm:text-[220px] lg:-left-4 lg:-top-12 lg:text-[320px]"
+              className="pointer-events-none absolute -left-1 -top-2 select-none font-display text-[100px] leading-none text-transparent sm:-left-2 sm:-top-8 sm:text-[220px] lg:-left-4 lg:-top-12 lg:text-[320px]"
               style={{
                 backgroundImage:
                   "linear-gradient(135deg, #ff2e88 0%, #8b5cf6 45%, #ffb800 100%)",
@@ -107,7 +107,7 @@ export function Testimonials() {
             </div>
 
             {/* The quote */}
-            <div className="relative mt-5 min-h-[160px] sm:mt-6 sm:min-h-[200px]">
+            <div className="relative mt-5 min-h-[140px] sm:mt-6 sm:min-h-[200px]">
               <AnimatePresence mode="wait">
                 <motion.blockquote
                   key={active}
@@ -115,7 +115,7 @@ export function Testimonials() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -14 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  className="font-display text-xl font-semibold leading-[1.3] text-white sm:text-2xl md:text-3xl lg:text-4xl"
+                  className="font-display text-lg font-semibold leading-[1.35] text-white [text-wrap:balance] sm:text-2xl sm:leading-[1.3] md:text-3xl lg:text-4xl"
                 >
                   &ldquo;{t.quote}&rdquo;
                 </motion.blockquote>

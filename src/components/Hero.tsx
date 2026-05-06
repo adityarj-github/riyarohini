@@ -9,13 +9,13 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative isolate overflow-hidden pb-16 pt-24 sm:pb-20 sm:pt-28 lg:pt-36"
+      className="relative isolate overflow-hidden pb-16 pt-20 sm:pb-20 sm:pt-28 lg:pt-36"
     >
       <div className="absolute inset-0 -z-10 bg-gradient-hero" />
       <div className="absolute inset-0 -z-10 gridline opacity-60 [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
 
       <div className="container-px">
-        <div className="grid items-center gap-14 lg:grid-cols-12">
+        <div className="grid items-center gap-10 sm:gap-14 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
@@ -36,7 +36,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.05 }}
-              className="mt-6 font-display text-4xl font-bold leading-[1.02] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl"
+              className="mt-6 font-display text-[2rem] font-bold leading-[1.05] tracking-tight text-white [text-wrap:balance] sm:text-5xl sm:leading-[1.02] md:text-6xl lg:text-7xl"
             >
               I turn{" "}
               <span className="text-gradient">scroll-stop content</span> into{" "}
@@ -63,7 +63,7 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.12 }}
-              className="mt-6 max-w-xl text-lg text-white/65 sm:text-xl"
+              className="mt-5 max-w-xl text-base text-white/65 sm:mt-6 sm:text-lg md:text-xl"
             >
               I&apos;m {profile.firstName}, a Social Media Manager for real
               estate &amp; lifestyle brands. I run the strategy, the Meta Ads,
@@ -74,15 +74,15 @@ export function Hero() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.18 }}
-              className="mt-8 flex flex-wrap items-center gap-3"
+              className="mt-7 flex flex-col items-stretch gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center"
             >
-              <a href="#case-studies" className="btn-primary">
+              <a href="#case-studies" className="btn-primary w-full sm:w-auto">
                 See growth case studies <ArrowDown className="h-4 w-4" />
               </a>
               <a
                 href={profile.resumeHref}
                 download
-                className="btn-ghost"
+                className="btn-ghost w-full sm:w-auto"
               >
                 <Download className="h-4 w-4" /> Download CV
               </a>
@@ -126,8 +126,8 @@ export function Hero() {
           className="mt-10 grid grid-cols-2 gap-3 sm:mt-16 sm:gap-4 lg:grid-cols-4"
         >
           {heroMetrics.map((m) => (
-            <div key={m.label} className="card noise group p-4 sm:p-6">
-              <div className="font-display text-2xl font-bold text-white sm:text-3xl md:text-4xl">
+            <div key={m.label} className="card noise group p-3 sm:p-6">
+              <div className="font-display text-xl font-bold text-white sm:text-3xl md:text-4xl">
                 {m.staticText ? (
                   <span className="text-gradient">{m.staticText}</span>
                 ) : (
@@ -140,7 +140,7 @@ export function Hero() {
                   />
                 )}
               </div>
-              <p className="mt-2 text-sm text-white/60">{m.label}</p>
+              <p className="mt-1.5 text-xs text-white/60 sm:mt-2 sm:text-sm">{m.label}</p>
             </div>
           ))}
         </motion.div>
@@ -151,12 +151,12 @@ export function Hero() {
 
 function HeroVisual() {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[340px] sm:max-w-sm lg:max-w-md">
+    <div className="relative mx-auto aspect-square w-full max-w-[280px] sm:max-w-sm lg:max-w-md">
       {/* glow */}
       <div className="absolute -inset-10 -z-10 rounded-full bg-gradient-brand opacity-30 blur-3xl" />
 
       {/* phone-like frame */}
-      <div className="relative h-full w-full rounded-[2.4rem] border border-white/10 bg-gradient-to-br from-ink-800 to-ink-900 p-5 shadow-[0_30px_120px_-30px_rgba(255,46,136,0.45)]">
+      <div className="relative h-full w-full rounded-[2rem] border border-white/10 bg-gradient-to-br from-ink-800 to-ink-900 p-3.5 shadow-[0_30px_120px_-30px_rgba(255,46,136,0.45)] sm:rounded-[2.4rem] sm:p-5">
         <div className="flex items-center justify-between text-[10px] font-semibold uppercase tracking-widest text-white/50">
           <span>● Live</span>
           <span>Vastu Vihar · Insights</span>
@@ -199,7 +199,7 @@ function HeroVisual() {
       </div>
 
       {/* floating badges */}
-      <div className="absolute -left-6 top-10 hidden rotate-[-8deg] rounded-2xl border border-white/10 bg-ink-900/80 p-3 backdrop-blur-xl sm:block animate-float">
+      <div className="absolute -left-6 top-10 hidden rotate-[-8deg] rounded-2xl border border-white/10 bg-ink-900/80 p-3 backdrop-blur-xl md:block animate-float">
         <div className="text-[10px] uppercase tracking-widest text-white/50">
           Followers
         </div>
@@ -207,7 +207,7 @@ function HeroVisual() {
           15.8K <span className="text-emerald-400 text-sm">+464%</span>
         </div>
       </div>
-      <div className="absolute -right-6 bottom-12 hidden rotate-[6deg] rounded-2xl border border-white/10 bg-ink-900/80 p-3 backdrop-blur-xl sm:block animate-float">
+      <div className="absolute -right-6 bottom-12 hidden rotate-[6deg] rounded-2xl border border-white/10 bg-ink-900/80 p-3 backdrop-blur-xl md:block animate-float">
         <div className="text-[10px] uppercase tracking-widest text-white/50">
           Impressions
         </div>

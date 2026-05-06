@@ -39,26 +39,26 @@ export function Press() {
                   href={p.href}
                   target={p.href ? "_blank" : undefined}
                   rel={p.href ? "noopener noreferrer" : undefined}
-                  className="card group flex h-full items-start gap-4 transition hover:border-white/25 hover:bg-white/[0.05]"
+                  className="card group flex h-full items-start gap-3 transition hover:border-white/25 hover:bg-white/[0.05] sm:gap-4"
                 >
-                  <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-brand text-2xl">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-brand text-xl sm:h-12 sm:w-12 sm:text-2xl">
                     {p.emoji}
                   </div>
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="chip">
                         <Icon className="h-3 w-3" />
                         {p.kind}
                       </span>
                       <span className="text-xs text-white/40">{p.date}</span>
                     </div>
-                    <h3 className="mt-3 font-display text-lg font-semibold leading-snug text-white">
+                    <h3 className="mt-3 font-display text-base font-semibold leading-snug text-white sm:text-lg">
                       {p.title}
                     </h3>
                     <div className="mt-1 text-sm text-white/55">{p.outlet}</div>
                   </div>
                   {p.href && (
-                    <ArrowUpRight className="h-5 w-5 text-white/30 transition group-hover:text-white" />
+                    <ArrowUpRight className="h-5 w-5 shrink-0 text-white/30 transition group-hover:text-white" />
                   )}
                 </Tag>
               </motion.div>
