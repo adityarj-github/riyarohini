@@ -2,7 +2,8 @@ import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
 import { LogoWall } from "@/components/LogoWall";
-import { About } from "@/components/About";
+// import { About } from "@/components/About";
+import { Strategy } from "@/components/Strategy";
 import { Skills } from "@/components/Skills";
 import { CaseStudies } from "@/components/CaseStudies";
 import { AnalyticsProof } from "@/components/AnalyticsProof";
@@ -22,7 +23,8 @@ export default function Page() {
         <Hero />
         <Marquee />
         <LogoWall />
-        <About />
+        {/* <About /> */}
+        <Strategy />
         <Skills />
         <CaseStudies />
         <AnalyticsProof />

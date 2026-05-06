@@ -124,16 +124,16 @@ function InstagramInsights() {
 
       {/* Followers chart */}
       <div className="mt-6 rounded-2xl border border-white/10 bg-white/[0.02] p-4">
-        <div className="flex items-end justify-between">
-          <div>
+        <div className="flex items-end justify-between gap-3">
+          <div className="min-w-0">
             <div className="text-[11px] uppercase tracking-widest text-white/40">
               Followers
             </div>
-            <div className="font-display text-3xl font-bold text-white">
-              <CountUp to={15.8} decimals={1} suffix="K" />
+            <div className="font-display text-2xl font-bold text-white sm:text-3xl">
+              <CountUp to={20.8} decimals={1} suffix="K" />
             </div>
-            <div className="text-xs text-emerald-400">
-              from 2.8K · +<CountUp to={464} />% net growth
+            <div className="text-[11px] text-emerald-400 sm:text-xs">
+              from 2.8K · +<CountUp to={643} />% net growth
             </div>
           </div>
           <FollowerChart />
@@ -184,11 +184,11 @@ function KpiTile({
   delta: string;
 }) {
   return (
-    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-2.5 sm:p-3">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-2 sm:p-3">
       <div className="truncate text-[9px] uppercase tracking-widest text-white/40 sm:text-[10px]">
         {label}
       </div>
-      <div className="mt-1 font-display text-base font-bold text-white sm:text-xl">
+      <div className="mt-1 font-display text-lg font-bold text-white sm:text-xl">
         {big}
       </div>
       <div className="mt-0.5 inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-400 sm:text-[11px]">

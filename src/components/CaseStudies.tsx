@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "motion/react";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { SectionHeading } from "./ui/SectionHeading";
@@ -43,19 +44,35 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
       >
         <div
           className="relative isolate min-h-[220px] overflow-hidden p-5 sm:p-8 lg:col-span-5 lg:min-h-[420px] lg:p-10"
-          style={{
-            backgroundImage: `linear-gradient(135deg, ${study.cover.from}, ${
-              study.cover.via ?? study.cover.from
-            }, ${study.cover.to})`,
-          }}
+          style={
+            study.cover.image
+              ? undefined
+              : {
+                  backgroundImage: `linear-gradient(135deg, ${study.cover.from}, ${
+                    study.cover.via ?? study.cover.from
+                  }, ${study.cover.to})`,
+                }
+          }
         >
-          <div className="absolute inset-0 -z-10 noise" />
+          {study.cover.image && (
+            <>
+              <Image
+                src={study.cover.image}
+                alt={study.client}
+                fill
+                sizes="(min-width: 1024px) 42vw, 100vw"
+                className="-z-20 object-cover"
+              />
+              <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/80 via-black/40 to-black/20" />
+            </>
+          )}
+          {!study.cover.image && <div className="absolute inset-0 -z-10 noise" />}
           <div className="flex h-full flex-col justify-between">
             <div className="flex items-center justify-between">
-              <span className="rounded-full bg-black/30 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white backdrop-blur">
+              <span className="rounded-full bg-black/40 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-white backdrop-blur">
                 {study.industry}
               </span>
-              <span className="text-5xl drop-shadow-md sm:text-7xl lg:text-8xl">
+              <span className="text-2xl drop-shadow-md sm:text-3xl lg:text-4xl">
                 {study.cover.emoji}
               </span>
             </div>
@@ -63,7 +80,7 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
               <div className="text-sm font-medium uppercase tracking-widest text-white/80">
                 {study.period}
               </div>
-              <h3 className="mt-2 font-display text-2xl font-bold leading-tight text-white sm:text-3xl lg:text-4xl">
+              <h3 className="mt-2 font-display text-xl font-bold leading-tight text-white drop-shadow-lg [text-wrap:balance] sm:text-3xl lg:text-4xl">
                 {study.client}
               </h3>
             </div>
@@ -88,23 +105,23 @@ function CaseStudyCard({ study, index }: { study: CaseStudy; index: number }) {
             <Block label="Execution" items={study.execution} />
             <div>
               <Label>Results</Label>
-              <div className="mt-3 grid grid-cols-2 gap-3">
+              <div className="mt-3 grid grid-cols-2 gap-2.5 sm:gap-3">
                 {study.results.map((r) => (
                   <div
                     key={r.label}
-                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] p-3 sm:p-4"
                   >
-                    <div className="font-display text-2xl font-bold text-gradient">
+                    <div className="font-display text-xl font-bold text-gradient sm:text-2xl">
                       {r.metric}
                     </div>
-                    <div className="mt-1 text-xs text-white/60">{r.label}</div>
+                    <div className="mt-1 text-[11px] leading-snug text-white/60 sm:text-xs">{r.label}</div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="mt-8 flex items-center justify-between">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
             <div className="text-sm text-white/50">
               Want a deeper walk-through?
             </div>
