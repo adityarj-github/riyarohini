@@ -44,7 +44,7 @@ export function SectionHeading({
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-80px" }}
         transition={{ duration: 0.5, delay: 0.05 }}
-        className="mt-4 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-6xl"
+        className="mt-4 font-display text-[1.75rem] font-bold leading-[1.1] tracking-tight text-white [text-wrap:balance] sm:text-4xl sm:leading-tight md:text-5xl lg:text-6xl"
       >
         {title}{" "}
         {highlight && <span className="text-gradient">{highlight}</span>}

@@ -38,11 +38,11 @@ export function Skills() {
                 transition={{ duration: 0.45, delay: i * 0.07 }}
                 className="card transition hover:border-white/20"
               >
-                <div className="flex items-center gap-4">
-                  <div className="grid h-12 w-12 place-items-center rounded-2xl bg-white/5 text-white">
-                    <Icon className="h-6 w-6" />
+                <div className="flex items-center gap-3 sm:gap-4">
+                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-white/5 text-white sm:h-12 sm:w-12">
+                    <Icon className="h-5 w-5 sm:h-6 sm:w-6" />
                   </div>
-                  <h3 className="font-display text-xl font-semibold text-white">
+                  <h3 className="font-display text-lg font-semibold text-white sm:text-xl">
                     {cat.name}
                   </h3>
                 </div>

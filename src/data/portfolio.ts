@@ -29,8 +29,8 @@ export const profile = {
   pitch:
     "I'm a Mass Communication graduate and the in-house Social Media Manager at Vastu Vihar, where I built the brand's entire digital marketing function from scratch. I obsess over the gap between scroll-stop content and pipeline — and I close it with strategy, paid Meta funnels, and creator collaborations.",
   socials: [
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/riya-rohini" },
-    { label: "Instagram", href: "https://www.instagram.com/" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/riya-rohini-b4b51b248/" },
+    { label: "Instagram", href: "https://www.instagram.com/itsriyahdump/" },
     { label: "Email", href: "mailto:riya.rohini.2003@gmail.com" },
   ],
 } as const;
@@ -62,12 +62,109 @@ export const valueProps = [
     body: "I structure campaigns around audience signals, creative testing, and weekly performance reviews — not boosted posts.",
   },
   {
-    title: "Creator & influencer collabs",
-    body: "From regional micro-creators to celebrity collaborations like cricketer Manoj Tiwary — I match talent to objective.",
+    title: "Influencer marketing, not just collabs",
+    body: "I treat creators as a performance channel — from regional micro-creators to celebrity activations like Bhojpuri star Manoj Tiwary. Talent is selected for audience relevance, not follower count.",
   },
   {
     title: "Editorial-grade storytelling",
     body: "Trained as a journalist. Every caption, ad, and reel is researched, structured, and SEO-aware.",
+  },
+];
+
+/* ---------------- Strategy & Execution Approach ---------------- */
+export type StrategyPillar = {
+  title: string;
+  intro: string;
+  points: string[];
+  outcome?: string;
+  icon:
+    | "brain"
+    | "repeat"
+    | "trending"
+    | "users"
+    | "funnel"
+    | "flask";
+};
+
+export const strategyIntro =
+  "I approach social media as a full-funnel growth system — where organic content builds demand, and paid media converts it into measurable business results.";
+
+export const strategyPillars: StrategyPillar[] = [
+  {
+    title: "Content built on audience psychology",
+    intro:
+      "Content isn't random or trend-driven alone — it's rooted in what the audience feels, needs, and responds to.",
+    points: [
+      "Hook-based scripting to stop the scroll",
+      "Strong storytelling to retain attention",
+      "Trend adaptation at the right time, not blindly",
+      "Platform algorithm understanding to maximise reach",
+    ],
+    outcome: "Every piece of content is designed to perform — not just exist.",
+    icon: "brain",
+  },
+  {
+    title: "Consistent organic engine as the foundation",
+    intro:
+      "I build a strong organic presence before scaling with ads. Organic, for me, isn't vanity — it's data + trust building.",
+    points: [
+      "High-frequency, high-quality posting cadence",
+      "Testing multiple formats — UGC, trends, informative, meme, property reels",
+      "Identifying what content drives engagement and saves",
+    ],
+    outcome:
+      "Higher engagement signals, sharper audience understanding, and warmer audiences ready for retargeting.",
+    icon: "repeat",
+  },
+  {
+    title: "Performance marketing backed by insights",
+    intro:
+      "Meta Ads aren't isolated campaigns — they're an extension of organic learnings.",
+    points: [
+      "Targeting based on real audience behaviour",
+      "Continuous testing of creatives and formats",
+      "Weekly optimisation and performance reviews",
+      "Scaling only high-performing campaigns",
+      "Reducing budget wastage through better ad-set structuring",
+    ],
+    outcome:
+      "More leads without more budget, lower cost per lead, and ROI that compounds.",
+    icon: "trending",
+  },
+  {
+    title: "Creator-led growth strategy",
+    intro:
+      "Collaborations are a performance channel, not a branding line item.",
+    points: [
+      "Creators selected on audience relevance, not just followers",
+      "Content that feels native and engaging",
+      "Influencer content reused inside ads for stronger relatability",
+    ],
+    outcome:
+      "Reach beyond the existing audience, better engagement and conversions, and real actions — clicks, visits, inquiries.",
+    icon: "users",
+  },
+  {
+    title: "Full-funnel conversion thinking",
+    intro:
+      "I don't stop at reach or engagement — I focus on outcomes. The system connects Content → Engagement → Retargeting → Leads.",
+    points: [
+      "Multiple ad formats — lead, WhatsApp, calling campaigns",
+      "Branch-wise tracking for cleaner attribution",
+      "Gradual budget scaling for stability",
+    ],
+    icon: "funnel",
+  },
+  {
+    title: "Continuous experimentation & expansion",
+    intro:
+      "I actively test and expand channels to avoid dependency on a single platform.",
+    points: [
+      "YouTube content for long-term visibility",
+      "Google Ads for diversified lead sources",
+      "Informative content to build trust and authority",
+    ],
+    icon: "flask",
   },
 ];
 
@@ -125,7 +222,7 @@ export const brands = [
   { name: "PMN Patralok", initials: "PMN", note: "News" },
   { name: "Ganga Times", initials: "GT", note: "News · Bihar" },
   { name: "Technoculture", initials: "TC", note: "Building Center" },
-  { name: "Manoj Tiwary x", initials: "MT", note: "Celebrity activation" },
+  { name: "Manoj Tiwary", initials: "MT", note: "Brand ambassador · Bhojpuri star" },
 ] as const;
 
 /* ---------------- Case Studies (with deep-dive payload) ---------------- */
@@ -134,7 +231,7 @@ export type CaseStudy = {
   client: string;
   industry: string;
   period: string;
-  cover: { from: string; via?: string; to: string; emoji: string };
+  cover: { from: string; via?: string; to: string; emoji: string; image?: string };
   goal: string;
   strategy: string[];
   execution: string[];
@@ -154,7 +251,13 @@ export const caseStudies: CaseStudy[] = [
     client: "Vastu Vihar (Technoculture Building Center)",
     industry: "Real Estate · Bodhgaya, India",
     period: "Jun 2024 – Present",
-    cover: { from: "#ff2e88", via: "#8b5cf6", to: "#ffb800", emoji: "🏢" },
+    cover: {
+      from: "#ff2e88",
+      via: "#8b5cf6",
+      to: "#ffb800",
+      emoji: "🏢",
+      image: "/Vastu Vihar.jpeg",
+    },
     goal: "Build a digital marketing function from scratch and turn social media into a primary booking channel for premium apartments.",
     strategy: [
       "Mapped the buyer journey (awareness → site visit → booking) and built a content pillar for each stage.",
@@ -163,7 +266,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     execution: [
       "Designed and shipped 120+ ad creatives — graphics, video edits, and copy — using Photoshop and Canva.",
-      "Coordinated influencer collaborations including a live event with cricketer Manoj Tiwary.",
+      "Coordinated influencer collaborations including a live event with Bhojpuri star Manoj Tiwary as brand ambassador.",
       "Tracked spend, CTR, CPL and ROI weekly in Excel + Meta Ads Manager dashboards.",
     ],
     results: [
@@ -199,7 +302,7 @@ export const caseStudies: CaseStudy[] = [
       {
         phase: "Influencer & event",
         weeks: "Months 4–8",
-        body: "Brought in regional micro-creators for amenity tours; coordinated a celebrity activation with cricketer Manoj Tiwary as a brand-trust spike.",
+        body: "Brought in regional micro-creators for amenity tours; coordinated a celebrity activation with Bhojpuri star Manoj Tiwary, our brand ambassador, to spike brand authority.",
       },
       {
         phase: "Optimize & report",
@@ -221,8 +324,13 @@ export const caseStudies: CaseStudy[] = [
     client: "Vastu Vihar × Manoj Tiwary",
     industry: "Celebrity Activation · Live Event",
     period: "2024",
-    cover: { from: "#7c3aed", to: "#ff2e88", emoji: "🎤" },
-    goal: "Use a celebrity activation to spike brand authority and capture qualified leads from a single live event.",
+    cover: {
+      from: "#7c3aed",
+      to: "#ff2e88",
+      emoji: "🎤",
+      image: "/Vastu Vihar Manoj Tiwary.jpeg",
+    },
+    goal: "Use a celebrity/influencer activation with brand ambassador Manoj Tiwary to spike brand authority and capture qualified leads from a single live event or reel.",
     strategy: [
       "Built a 360° pre-event content arc — teaser reels, countdown stories, and a paid awareness push.",
       "Designed live-day capture playbook for behind-the-scenes reels and stage clips, repurposable for 2 weeks post-event.",
@@ -239,7 +347,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     tags: ["Influencer", "Live Event", "Instagram", "Reels"],
     summary:
-      "A single live event with cricketer Manoj Tiwary became a two-week content campaign. Pre-event teasers, day-of capture, and a post-event runway turned one day of access into measurable brand lift.",
+      "A single live event with Bhojpuri star and brand ambassador Manoj Tiwary became a two-week content campaign. Pre-event teasers, day-of capture, and a post-event runway turned one day of access into measurable brand lift.",
     context: [
       "Vastu Vihar wanted a high-trust signal during a launch window, not just impressions.",
       "Budget was modest — talent fee + a small crew. Everything else had to come from preparation.",
@@ -273,7 +381,12 @@ export const caseStudies: CaseStudy[] = [
     client: "Vastu Vihar — Organic Instagram Engine",
     industry: "Real Estate · Organic Growth",
     period: "2024 – 2025",
-    cover: { from: "#f59e0b", to: "#dc2743", emoji: "📈" },
+    cover: {
+      from: "#f59e0b",
+      to: "#dc2743",
+      emoji: "📈",
+      image: "/Vastu Vihar Instagram.jpeg",
+    },
     goal: "Grow a real-estate Instagram from a cold 2.8K base into a brand-defining channel without relying on giveaways.",
     strategy: [
       "Anchored content on three pillars: amenity walk-throughs, location-as-lifestyle, and resident proof.",
@@ -324,7 +437,12 @@ export const caseStudies: CaseStudy[] = [
     client: "Dubai Housing (HCO Real Estate)",
     industry: "Premium Housing · Content & SEO",
     period: "Mar – Jun 2024",
-    cover: { from: "#0ea5e9", to: "#8b5cf6", emoji: "✍️" },
+    cover: {
+      from: "#0ea5e9",
+      to: "#8b5cf6",
+      emoji: "✍️",
+      image: "/Dubai Housing.jpeg",
+    },
     goal: "Produce high-volume, search-ready editorial content for a premium UAE housing portfolio.",
     strategy: [
       "Built a daily research → outline → publish workflow to hit 3+ long-form articles a day.",
@@ -432,6 +550,16 @@ export const reels: Reel[] = [
     poster: { from: "#8b5cf6", to: "#ec4899", emoji: "🤝" },
     embedHref: "https://www.instagram.com/reel/DWgWBxHk40i/",
   },
+  {
+    id: "r6",
+    title: "Sambodhi Retreat — brand reel",
+    caption:
+      "Reel produced for @sambodhiretreat — extending the content engine to a hospitality brand.",
+    platform: "Instagram",
+    metric: "Instagram Reel",
+    poster: { from: "#0ea5e9", via: "#8b5cf6", to: "#ff2e88", emoji: "🪷" },
+    embedHref: "https://www.instagram.com/reel/DMXtgl4Nqf4/",
+  },
 ];
 
 /* ---------------- Gallery ---------------- */
@@ -443,6 +571,7 @@ export type GalleryItem = {
   metric: string;
   gradient: string;
   emoji: string;
+  image?: string;
 };
 
 export const galleryItems: GalleryItem[] = [
@@ -454,6 +583,7 @@ export const galleryItems: GalleryItem[] = [
     metric: "182K views",
     gradient: "from-pink-500 via-fuchsia-500 to-purple-600",
     emoji: "🎬",
+    image: "/Vastu Vihar.jpeg",
   },
   {
     id: "g2",
@@ -463,6 +593,7 @@ export const galleryItems: GalleryItem[] = [
     metric: "9.4% engagement",
     gradient: "from-amber-400 via-orange-500 to-rose-500",
     emoji: "🎤",
+    image: "/Vastu Vihar Manoj Tiwary.jpeg",
   },
   {
     id: "g3",
@@ -472,6 +603,8 @@ export const galleryItems: GalleryItem[] = [
     metric: "₹38 CPL",
     gradient: "from-cyan-400 via-blue-500 to-indigo-600",
     emoji: "📲",
+    image:
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=70",
   },
   {
     id: "g4",
@@ -481,6 +614,8 @@ export const galleryItems: GalleryItem[] = [
     metric: "5.6× ROAS",
     gradient: "from-rose-500 via-red-500 to-yellow-500",
     emoji: "🏷️",
+    image:
+      "https://images.unsplash.com/photo-1604014237800-1c9102c219da?auto=format&fit=crop&w=900&q=70",
   },
   {
     id: "g5",
@@ -490,6 +625,8 @@ export const galleryItems: GalleryItem[] = [
     metric: "61K reach",
     gradient: "from-emerald-400 via-teal-500 to-cyan-600",
     emoji: "🗣️",
+    image:
+      "https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=900&q=70",
   },
   {
     id: "g6",
@@ -499,6 +636,7 @@ export const galleryItems: GalleryItem[] = [
     metric: "1.2K saves",
     gradient: "from-violet-500 via-purple-600 to-pink-600",
     emoji: "📍",
+    image: "/Vastu Vihar Instagram.jpeg",
   },
   {
     id: "g7",
@@ -508,6 +646,8 @@ export const galleryItems: GalleryItem[] = [
     metric: "82% completion",
     gradient: "from-yellow-400 via-amber-500 to-pink-500",
     emoji: "📸",
+    image:
+      "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=70",
   },
   {
     id: "g8",
@@ -517,6 +657,8 @@ export const galleryItems: GalleryItem[] = [
     metric: "+1.4K followers",
     gradient: "from-fuchsia-500 via-pink-500 to-orange-500",
     emoji: "🤝",
+    image:
+      "https://images.unsplash.com/photo-1554080353-a576cf803bda?auto=format&fit=crop&w=900&q=70",
   },
   {
     id: "g9",
@@ -526,6 +668,8 @@ export const galleryItems: GalleryItem[] = [
     metric: "2.1M impressions",
     gradient: "from-indigo-500 via-violet-500 to-fuchsia-600",
     emoji: "🚀",
+    image:
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=70",
   },
   {
     id: "g10",
@@ -535,6 +679,8 @@ export const galleryItems: GalleryItem[] = [
     metric: "23% bookings lift",
     gradient: "from-pink-600 via-rose-500 to-amber-400",
     emoji: "🏗️",
+    image:
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=70",
   },
   {
     id: "g11",
@@ -544,6 +690,8 @@ export const galleryItems: GalleryItem[] = [
     metric: "12K impressions",
     gradient: "from-sky-500 via-blue-600 to-indigo-700",
     emoji: "💼",
+    image:
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=70",
   },
   {
     id: "g12",
@@ -553,6 +701,7 @@ export const galleryItems: GalleryItem[] = [
     metric: "5.2× reach lift",
     gradient: "from-red-500 via-pink-500 to-purple-600",
     emoji: "🔴",
+    image: "/Vastu Vihar Manoj Tiwary.jpeg",
   },
 ];
 
@@ -566,7 +715,7 @@ export const experience = [
       "Built the brand's digital marketing function from scratch as the company's first hire in this role.",
       "Delivered 6.7M+ impressions on Meta Ads and lifted apartment bookings 23% YoY.",
       "Grew Instagram from 2.8K to 15.8K followers (+464%) with a research-led content calendar.",
-      "Owned creator partnerships, including live event coverage with cricketer Manoj Tiwary.",
+      "Owned creator partnerships, including live event coverage with Bhojpuri star and brand ambassador Manoj Tiwary.",
       "Tracked spend, CTR, CPL and ROI weekly in Excel + Meta Ads Manager.",
     ],
   },
@@ -645,7 +794,7 @@ export type PressItem = {
 
 export const pressItems: PressItem[] = [
   {
-    title: "Live activation with cricketer Manoj Tiwary at Vastu Vihar",
+    title: "Live coverage with Bhojpuri star Manoj Tiwary at Vastu Vihar",
     outlet: "Vastu Vihar · Live Event",
     date: "2024",
     kind: "Event",
@@ -805,7 +954,7 @@ export const blogPosts: BlogPost[] = [
     slug: "celebrity-collab-without-burning-budget",
     title: "How to do a celebrity collab without burning your whole budget",
     excerpt:
-      "We brought cricketer Manoj Tiwary to a Vastu Vihar event. The trick wasn't the booking — it was building a 14-day content runway around it.",
+      "We brought Bhojpuri star Manoj Tiwary, our brand ambassador, to a Vastu Vihar event. The trick wasn't the booking — it was building a 14-day content runway around it.",
     publishedAt: "2026-02-08",
     readingTime: "5 min read",
     cover: { from: "#f59e0b", to: "#dc2743", emoji: "🎤" },

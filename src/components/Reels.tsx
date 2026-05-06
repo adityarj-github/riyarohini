@@ -27,19 +27,19 @@ const configs: Record<
   }
 > = {
   sm: {
-    tileW: 240,
-    tileH: 500,
-    off1X: 120,
-    off2X: 220,
+    tileW: 220,
+    tileH: 460,
+    off1X: 110,
+    off2X: 200,
     off1Z: -80,
     off2Z: -200,
     off1Rot: 24,
     off2Rot: 40,
     off1Scale: 0.7,
     off2Scale: 0.5,
-    stageH: 520,
+    stageH: 480,
     showOffset2: false,
-    iframeH: 540,
+    iframeH: 500,
   },
   md: {
     tileW: 280,

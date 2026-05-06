@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 import { profile } from "@/data/portfolio";
 
 const navLinks = [
-  { label: "About", href: "#about" },
+  { label: "Strategy", href: "#strategy" },
   { label: "Case Studies", href: "#case-studies" },
   { label: "Reels", href: "#reels" },
   { label: "Proof", href: "#proof" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 import { Heart, MessageCircle, Bookmark } from "lucide-react";
 import { SectionHeading } from "./ui/SectionHeading";
@@ -44,13 +45,13 @@ export function ContentGallery() {
           />
         </div>
 
-        <div className="mt-10 flex flex-wrap gap-2">
+        <div className="reels-rail -mx-4 mt-8 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:mt-10 sm:flex-wrap sm:overflow-visible sm:px-0">
           {filters.map((f) => (
             <button
               key={f}
               onClick={() => setActive(f)}
               className={cn(
-                "rounded-full border px-4 py-2 text-sm font-medium transition",
+                "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition sm:px-4 sm:py-2 sm:text-sm",
                 active === f
                   ? "border-transparent bg-white text-ink-950"
                   : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
@@ -73,30 +74,42 @@ export function ContentGallery() {
                 transition={{ duration: 0.3 }}
                 className="group relative aspect-square overflow-hidden rounded-2xl border border-white/10"
               >
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${item.gradient}`}
-                />
-                <div className="absolute inset-0 noise opacity-40" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                {item.image ? (
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(min-width: 1024px) 22vw, (min-width: 768px) 32vw, 48vw"
+                    className="object-cover"
+                  />
+                ) : (
+                  <>
+                    <div
+                      className={`absolute inset-0 bg-gradient-to-br ${item.gradient}`}
+                    />
+                    <div className="absolute inset-0 noise opacity-40" />
+                  </>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-black/20" />
 
-                <div className="absolute left-3 top-3 flex items-center gap-1.5">
-                  <span className="rounded-full bg-black/40 px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-white backdrop-blur">
+                <div className="absolute left-2 top-2 flex max-w-[calc(100%-2.5rem)] flex-wrap items-center gap-1 sm:left-3 sm:top-3 sm:gap-1.5">
+                  <span className="rounded-full bg-black/40 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-widest text-white backdrop-blur sm:px-2 sm:py-1 sm:text-[10px]">
                     {item.platform}
                   </span>
-                  <span className="rounded-full bg-black/40 px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-white backdrop-blur">
+                  <span className="hidden rounded-full bg-black/40 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-widest text-white backdrop-blur sm:inline-block sm:px-2 sm:py-1 sm:text-[10px]">
                     {item.type}
                   </span>
                 </div>
 
-                <div className="absolute right-3 top-3 text-3xl drop-shadow">
+                <div className="absolute right-2.5 top-2.5 grid h-6 w-6 place-items-center rounded-full bg-black/40 text-[11px] backdrop-blur sm:h-7 sm:w-7 sm:text-xs">
                   {item.emoji}
                 </div>
 
-                <div className="absolute inset-x-3 bottom-3">
-                  <div className="font-display text-sm font-semibold leading-snug text-white">
+                <div className="absolute inset-x-2 bottom-2 sm:inset-x-3 sm:bottom-3">
+                  <div className="line-clamp-2 font-display text-xs font-semibold leading-snug text-white sm:text-sm">
                     {item.title}
                   </div>
-                  <div className="mt-1.5 inline-flex items-center gap-1 rounded-full bg-white px-2 py-0.5 text-[11px] font-bold text-ink-950">
+                  <div className="mt-1 inline-flex items-center gap-1 rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-ink-950 sm:mt-1.5 sm:px-2 sm:text-[11px]">
                     {item.metric}
                   </div>
                 </div>
